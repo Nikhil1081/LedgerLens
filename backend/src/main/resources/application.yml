@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: ledgerlens
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ledgerlens}
+    username: ${DB_USER:ledgerlens}
+    password: ${DB_PASSWORD:change-me}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+aws:
+  region: ${AWS_REGION:ap-south-1}
+  bedrock:
+    model-id: ${BEDROCK_MODEL_ID:anthropic.claude-3-5-sonnet-20240620-v1:0}
+  sagemaker:
+    anomaly-endpoint: ${ANOMALY_ENDPOINT:ledgerlens-anomaly}
