@@ -1,7 +1,7 @@
 """Golden-question evaluation for LedgerLens.
 
 Online (against a running API, local or AWS):
-  python eval/run_eval.py --api http://localhost:8080 --username admin --password admin12345
+  python eval/run_eval.py --api http://localhost:8090 --username admin --password admin12345
 
 Offline (retrieval only, no server or database; uses the same chunker and local hashing embeddings):
   python eval/run_eval.py --offline
@@ -142,7 +142,7 @@ def write_report(result: dict, summary: dict) -> pathlib.Path:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--offline", action="store_true")
-    p.add_argument("--api", default="http://localhost:8080")
+    p.add_argument("--api", default="http://localhost:8090")
     p.add_argument("--username", default="admin")
     p.add_argument("--password", default="admin12345")
     p.add_argument("--top-k", type=int, default=5)

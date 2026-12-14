@@ -51,14 +51,14 @@ Prerequisites: Java 21, Maven, Python 3.10+, Docker.
 docker compose up -d db                                   # PostgreSQL 16 + pgvector
 
 cd backend
-SPRING_PROFILES_ACTIVE=local mvn spring-boot:run          # http://localhost:8080, login admin / admin12345
+SPRING_PROFILES_ACTIVE=local mvn spring-boot:run          # http://localhost:8090, login admin / admin12345
 cd ..
 
 pip install -r ingestion/requirements-dev.txt
 python ingestion/local_ingest.py --file eval/northwind_retail_policy.pdf   # index the sample policy
 ```
 
-Then open http://localhost:8080:
+Then open http://localhost:8090 (set `PORT` to use another port):
 
 1. **Ask policies:** try "What is the daily transfer limit for retail savings accounts?"
 2. **Transactions:** upload `eval/sample_transactions.csv` (synthetic), then click **Explain** on a flagged row.
@@ -67,7 +67,7 @@ Then open http://localhost:8080:
 Run the evaluation against the running app:
 
 ```bash
-python eval/run_eval.py --api http://localhost:8080
+python eval/run_eval.py --api http://localhost:8090
 ```
 
 ## Deploy to AWS
