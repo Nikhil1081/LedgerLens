@@ -45,13 +45,13 @@ More detail, including request flows and design decisions, is in [`docs/architec
 
 Local mode swaps each AWS dependency for a stand-in: feature-hashing embeddings instead of Titan, an extractive answerer instead of the LLM, rule-based scoring instead of SageMaker, and disk instead of S3. Answers are cruder, but every other part of the pipeline is the same code.
 
-Prerequisites: Java 21, Maven, Python 3.10+, Docker.
+Prerequisites: Java 21, Python 3.10+, Docker. Maven is not needed: `backend/mvnw` (`mvnw.cmd` on Windows) downloads it on first run.
 
 ```bash
 docker compose up -d db                                   # PostgreSQL 16 + pgvector
 
 cd backend
-SPRING_PROFILES_ACTIVE=local mvn spring-boot:run          # http://localhost:8090, login admin / admin12345
+SPRING_PROFILES_ACTIVE=local ./mvnw spring-boot:run          # http://localhost:8090, login admin / admin12345
 cd ..
 
 pip install -r ingestion/requirements-dev.txt
