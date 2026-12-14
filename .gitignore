@@ -1,0 +1,30 @@
+# Java
+backend/target/
+backend/data/
+*.class
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+ingestion/dist/
+ml/artifacts/
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/terraform.tfvars
+
+# Eval output
+eval/results/
+
+# Data you download yourself
+*.paysim.csv
+PS_*_log.csv
+
+.idea/
+.vscode/
+.DS_Store
+.env

@@ -1,0 +1,7 @@
+# Match the SageMaker scikit-learn container (framework 1.2-1 ships scikit-learn 1.2.1, Python 3.9)
+# so the pickled model loads on the endpoint. Train in a Python 3.9/3.10 virtualenv.
+scikit-learn==1.2.1
+pandas>=1.5,<2.1
+numpy>=1.23,<1.27
+joblib>=1.2
+boto3>=1.35

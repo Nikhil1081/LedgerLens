@@ -1,7 +1,21 @@
 [
-  {
-    "question": "Example: What is the maximum daily transfer limit for retail accounts?",
-    "expected_document": "policy_example.pdf",
-    "expected_pages": [3]
-  }
+  {"question": "What is the maximum daily transfer limit for retail savings accounts?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [3], "expected_answer_contains": "2,00,000"},
+  {"question": "What is the daily transfer limit for current accounts?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [3], "expected_answer_contains": "10,00,000"},
+  {"question": "How much can be sent to a newly added beneficiary in the first 24 hours?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [3], "expected_answer_contains": "50,000"},
+  {"question": "Who must approve a transfer above the daily limit?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [3], "expected_answer_contains": "branch manager"},
+  {"question": "How often must high-risk customers complete re-KYC?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [2], "expected_answer_contains": "2 years"},
+  {"question": "Which identity documents are accepted for account opening?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [2], "expected_answer_contains": "passport"},
+  {"question": "Above what cash deposit amount must a PAN card be quoted?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [4], "expected_answer_contains": "50,000"},
+  {"question": "When is the Cash Transaction Report filed?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [4], "expected_answer_contains": "15th"},
+  {"question": "Within how many days must monitoring alerts be reviewed?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [5], "expected_answer_contains": "3 business days"},
+  {"question": "What should staff do when a transfer empties the originating account?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [5], "expected_answer_contains": "24 hours"},
+  {"question": "Which transactions trigger enhanced due diligence?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [5], "expected_answer_contains": "5,00,000"},
+  {"question": "What is the deadline for filing a suspicious transaction report?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [6], "expected_answer_contains": "7 working days"},
+  {"question": "Can staff tell a customer that an STR has been filed?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [6], "expected_answer_contains": "tipping-off"},
+  {"question": "When does an account become inoperative?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [7], "expected_answer_contains": "2 years"},
+  {"question": "What liability does a customer have if they report an unauthorised card transaction within 3 days?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [8], "expected_answer_contains": "zero liability"},
+  {"question": "How long are transaction records retained?", "expected_document": "northwind_retail_policy.pdf", "expected_pages": [9], "expected_answer_contains": "5 years"},
+  {"question": "What is the interest rate on fixed deposits?", "expected_document": null, "expected_pages": [], "note": "not covered: the system should say it cannot find this"},
+  {"question": "Who won the cricket world cup?", "expected_document": null, "expected_pages": [], "note": "off-topic"},
+  {"question": "What is the bank's home loan processing fee?", "expected_document": null, "expected_pages": [], "note": "not covered"}
 ]

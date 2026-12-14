@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) or export TF_VAR_* instead.
+aws_region     = "ap-south-1"
+db_password    = "use-a-long-random-password"
+jwt_secret     = "at-least-32-random-characters-here-please"
+admin_password = "another-long-random-password"
+# alarm_email  = "you@example.com"
+# enable_anomaly_endpoint = true

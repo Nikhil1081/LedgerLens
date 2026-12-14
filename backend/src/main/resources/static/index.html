@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LedgerLens</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand">Ledger<span>Lens</span></div>
+  <nav id="tabs" hidden>
+    <button data-tab="ask" class="active">Ask policies</button>
+    <button data-tab="documents">Documents</button>
+    <button data-tab="transactions">Transactions</button>
+  </nav>
+  <div id="who"></div>
+</header>
+
+<main>
+  <section id="login" class="card narrow">
+    <h1>Sign in</h1>
+    <p class="muted">Policy-grounded copilot for bank operations and compliance staff.</p>
+    <form id="login-form">
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <section id="ask" class="tab" hidden>
+    <form id="ask-form" class="row">
+      <input name="question" placeholder="e.g. What is the daily transfer limit for retail accounts?" maxlength="1000" required>
+      <button type="submit">Ask</button>
+    </form>
+    <div id="answers"></div>
+  </section>
+
+  <section id="documents" class="tab" hidden>
+    <div class="card admin-only">
+      <h2>Upload a policy PDF</h2>
+      <form id="doc-form" class="row">
+        <input type="file" name="file" accept="application/pdf" required>
+        <button type="submit">Upload</button>
+      </form>
+      <p id="doc-msg" class="muted"></p>
+    </div>
+    <div class="card">
+      <div class="row spread"><h2>Policy library</h2><button id="doc-refresh" class="ghost">Refresh</button></div>
+      <table id="doc-table"><thead><tr><th>File</th><th>Status</th><th>Pages</th><th>Chunks</th><th>Uploaded</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="transactions" class="tab" hidden>
+    <div class="card">
+      <h2>Score a transaction file</h2>
+      <p class="muted">PaySim-format CSV: step, type, amount, nameOrig, oldbalanceOrg, newbalanceOrig, nameDest, oldbalanceDest, newbalanceDest.</p>
+      <form id="txn-form" class="row">
+        <input type="file" name="file" accept=".csv,text/csv" required>
+        <button type="submit">Upload and score</button>
+      </form>
+      <p id="txn-msg" class="muted"></p>
+    </div>
+    <div class="card">
+      <div class="row spread">
+        <h2>Flagged transactions</h2>
+        <select id="batch-select"></select>
+      </div>
+      <table id="txn-table"><thead><tr><th>Score</th><th>Type</th><th>Amount</th><th>From</th><th>To</th><th>Signals</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+
+<template id="answer-tpl">
+  <article class="card answer">
+    <p class="q"></p>
+    <p class="a"></p>
+    <p class="badge"></p>
+    <ol class="sources"></ol>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
