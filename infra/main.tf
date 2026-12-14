@@ -10,22 +10,38 @@ terraform {
 
 provider "aws" {
   region = var.aws_region
+  default_tags {
+    tags = {
+      Project   = var.project
+      ManagedBy = "terraform"
+    }
+  }
 }
 
-variable "aws_region" {
-  type    = string
-  default = "ap-south-1"
+data "aws_caller_identity" "current" {}
+data "aws_region" "current" {}
+
+# Demo deployment uses the account's default VPC to keep cost and setup low (no NAT gateway).
+data "aws_vpc" "default" {
+  default = true
 }
 
-variable "project" {
-  type    = string
-  default = "ledgerlens"
+data "aws_subnets" "default" {
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
+  }
+  filter {
+    name   = "default-for-az"
+    values = ["true"]
+  }
 }
 
-resource "aws_s3_bucket" "policy_docs" {
-  bucket_prefix = "${var.project}-policy-docs-"
+data "aws_route_tables" "default" {
+  vpc_id = data.aws_vpc.default.id
 }
 
-# TODO: EC2 instance for the Spring Boot API, RDS PostgreSQL with pgvector,
-# API Gateway in front of EC2, Lambda ingestion trigger on S3 ObjectCreated,
-# SageMaker endpoint for anomaly scoring, CloudWatch alarms.
+locals {
+  name       = var.project
+  subnet_ids = sort(data.aws_subnets.default.ids)
+}

@@ -1,0 +1,15 @@
+# Local development profile: run with SPRING_PROFILES_ACTIVE=local (see README "Run locally").
+# Needs only PostgreSQL with pgvector (docker compose up -d db). No AWS account required.
+# Port 8090 avoids clashing with other tools that commonly sit on 8080 (Jenkins, Tomcat). Override with PORT.
+server:
+  port: ${PORT:8090}
+
+ledgerlens:
+  mode: local
+  security:
+    jwt-secret: ${JWT_SECRET:local-dev-secret-change-me-0123456789abcdef}
+    bootstrap-admin-username: ${ADMIN_USERNAME:admin}
+    bootstrap-admin-password: ${ADMIN_PASSWORD:admin12345}
+  retrieval:
+    # Hashing embeddings give lower cosine scores than Titan, so the cutoff is lower locally.
+    min-similarity: ${RETRIEVAL_MIN_SIMILARITY:0.15}

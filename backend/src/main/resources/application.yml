@@ -6,12 +6,52 @@ spring:
     username: ${DB_USER:ledgerlens}
     password: ${DB_PASSWORD:change-me}
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: validate
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+ledgerlens:
+  # aws  -> Bedrock (chat + embeddings), SageMaker (anomaly scoring), S3 (document storage)
+  # local -> hashing embeddings, extractive answers, rule-based scoring, local disk storage. No AWS calls.
+  mode: ${LEDGERLENS_MODE:aws}
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    token-ttl-minutes: ${JWT_TTL_MINUTES:60}
+    bootstrap-admin-username: ${ADMIN_USERNAME:}
+    bootstrap-admin-password: ${ADMIN_PASSWORD:}
+  retrieval:
+    top-k: ${RETRIEVAL_TOP_K:5}
+    min-similarity: ${RETRIEVAL_MIN_SIMILARITY:0.25}
+    embedding-dimensions: 1024
+  anomaly:
+    flag-threshold: ${ANOMALY_FLAG_THRESHOLD:0.5}
+    max-rows-per-upload: ${ANOMALY_MAX_ROWS:20000}
+    batch-size: 500
+  storage:
+    bucket: ${POLICY_BUCKET:}
+    local-dir: ${LOCAL_STORAGE_DIR:./data}
 
 aws:
   region: ${AWS_REGION:ap-south-1}
   bedrock:
+    # Must be a model enabled for your account in this region (Bedrock console -> Model access).
     model-id: ${BEDROCK_MODEL_ID:anthropic.claude-3-5-sonnet-20240620-v1:0}
+    embedding-model-id: ${BEDROCK_EMBEDDING_MODEL_ID:amazon.titan-embed-text-v2:0}
+    max-tokens: 800
   sagemaker:
     anomaly-endpoint: ${ANOMALY_ENDPOINT:ledgerlens-anomaly}
