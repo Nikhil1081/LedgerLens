@@ -101,8 +101,10 @@ python eval/run_eval.py --api http://localhost:8080
 | Run | Hit rate | Refusal accuracy | Grounded | Contains expected phrase | p50 latency |
 |---|---|---|---|---|---|
 | Offline retrieval, hashing embeddings (`--offline`, runs in CI) | 16/16 | 3/3 | n/a | n/a | n/a |
-| Local mode, full API | _run it_ | | | | |
+| Local mode, full API (2026-12-14) | 16/16 | 3/3 | 16/16 | 15/16 | 12 ms |
 | AWS (Bedrock + Titan) | _run it_ | | | | |
+
+In local mode no LLM is called, so latency is only retrieval plus the extractive stand-in, and is not comparable to the AWS run. The one local miss ("When is the Cash Transaction Report filed?") cited the right page but quoted the wrong sentence from it.
 
 The golden set was written against a short, purpose-built policy, so a perfect offline score is expected and is not evidence of production quality. It's a regression check. The useful numbers are the AWS run, and a run against real, longer policies with questions written by someone else.
 
